@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html data-sp-mode="scroll" lang="zh-CN">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1" name="viewport">
-<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.3.0/700.css" rel="stylesheet">
-<title>看懂名画 · 中西方美术脉络与十幅代表作赏析</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看懂名画 · 中西方美术脉络与十八件代表作赏析</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.3.0/700.css">
 <style>
 :root {
   --accent: #9c3d2e; --accent2: #7d2f24; --accent3: #c19a7c;
@@ -99,7 +99,7 @@ blockquote {
   background: var(--soft); border-radius: 0 10px 10px 0; color: var(--muted);
 }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
-table { width: 100%; min-width: 560px; border-collapse: collapse; margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 0; }
 th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; font-size: 14px; }
 th { color: var(--accent2); font-weight: 600; background: var(--soft); }
 tr:last-child td { border-bottom: 0; }
@@ -205,186 +205,205 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 40px
   .civil-tab { font-size: 14px; }
   .art-card { scroll-margin-top: 156px; }
 }
+
+
+.type-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.type-pill {
+  display: inline-block; font-size: 12px; letter-spacing: .04em;
+  color: var(--accent2); background: var(--soft); border: 1px solid rgba(156,61,46,0.18);
+  padding: 4px 12px; border-radius: 999px;
+}
+.bridge-card { scroll-margin-top: 148px; border-top: 3px solid var(--accent3); }
+.tl-item.bridge { border-style: dashed; }
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  th, td { padding: 8px 6px !important; }
+  .bridge-card, .art-card { scroll-margin-top: 156px; }
+}
 </style>
 </head>
 <body>
 <header class="hero">
-  <h1>看懂名画 · 中西方美术脉络与十幅代表作赏析</h1>
-  <p class="hero-summary">一本可以慢慢翻的小册子：十幅画，两段脉络，看清风格怎么变、为什么变、画里藏着什么。</p>
+  <h1>看懂名画 · 中西方美术脉络与十八件代表作赏析</h1>
+  <p class="hero-summary">一本可以慢慢翻的小册子：十八件作品，十三种媒介与风格，两段脉络，看清风格怎么变、为什么变、画里藏着什么。</p>
 </header>
-
 <div class="civil-bar" id="civilBar">
-  <div aria-label="中西方切换" class="civil-tabs" role="tablist">
-    <button aria-selected="true" class="civil-tab active" data-civ="cn" role="tab" type="button">中国卷<span class="tab-sub">传神 → 中西融合 · 5 幅</span></button>
-    <button aria-selected="false" class="civil-tab" data-civ="west" role="tab" type="button">西方卷<span class="tab-sub">人的发现 → 表现自我 · 5 幅</span></button>
+  <div class="civil-tabs" role="tablist" aria-label="中西方切换">
+    <button type="button" class="civil-tab active" data-civ="cn" role="tab" aria-selected="true">中国卷<span class="tab-sub">壁画 → 装置 · 9 件</span></button>
+    <button type="button" class="civil-tab" data-civ="west" role="tab" aria-selected="false">西方卷<span class="tab-sub">雕塑 → 摄影 · 8 件</span></button>
   </div>
   <div class="timeline-nav">
-    <button aria-label="向左滑动时间轴" class="tl-arrow" id="tlPrev" type="button">&#8249;</button>
-    <div aria-label="时期目录" class="timeline-track" id="tlTrack" role="tablist"></div>
-    <button aria-label="向右滑动时间轴" class="tl-arrow" id="tlNext" type="button">&#8250;</button>
+    <button type="button" class="tl-arrow" id="tlPrev" aria-label="向左滑动时间轴">&#8249;</button>
+    <div class="timeline-track" id="tlTrack" role="tablist" aria-label="时期与类型目录"></div>
+    <button type="button" class="tl-arrow" id="tlNext" aria-label="向右滑动时间轴">&#8250;</button>
   </div>
 </div>
 <main class="wrap">
-<section class="reveal block-card">
+<section class="reveal block-card" id="howto">
 <h2>怎么用这本册子</h2>
-<p>看任何一幅画，按四步走：一眼感受（先说被什么抓住）→ 看怎么画（笔触、光影、构图、材质）→ 问为什么这么画（年代与场合）→ 说它想说什么（信仰、情绪或态度）。先看画，再看背景，最后谈内涵；顺序反了，就容易拿流派标签去套画。</p>
-<p>中西方看起来差很远，根子只有一句：中国画长期是士人安顿心性的载体，所以重笔墨、留白与诗书画印；西方画长期服务宗教、王权与写实观察，所以重透视、光影与体量。记住这条「画用来干什么」，比背十个流派名字都管用。</p>
+<p>看任何一件作品，按四步走：一眼感受（先说被什么抓住）→ 看怎么画（笔触、光影、构图、材质）→ 问为什么这么画（年代与场合）→ 说它想说什么（信仰、情绪或态度）。先看作品，再看背景，最后谈内涵；顺序反了，就容易拿流派标签去套作品。</p>
+<p>中西方看起来差很远，根子只有一句：中国艺术长期是士人安顿心性的载体，所以重笔墨、留白与诗书画印；西方艺术长期服务宗教、王权与写实观察，所以重透视、光影与体量。记住这条「作品用来干什么」，比背十个流派名字都管用。</p>
+<div class="type-strip" aria-label="本册收录类型"><span class="type-pill">人物画</span><span class="type-pill">壁画</span><span class="type-pill">书法</span><span class="type-pill">山水</span><span class="type-pill">瓷器</span><span class="type-pill">水墨写意</span><span class="type-pill">中西融合</span><span class="type-pill">装置艺术</span><span class="type-pill">油画</span><span class="type-pill">雕塑</span><span class="type-pill">抽象艺术</span><span class="type-pill">纪实摄影</span><span class="type-pill">浮世绘版画</span></div>
 </section>
 <section class="reveal block-card">
 <h2>一条对照脉络</h2>
-<div class="table-wrap"><table><thead><tr><th>阶段</th><th>中国：画用来安顿什么</th><th>西方：画用来呈现什么</th><th>风格转向</th></tr></thead><tbody><tr><td>早期</td><td>教化与人伦秩序</td><td>神性与理想秩序</td><td>从符号到人的形象</td></tr><tr><td>中古至近世</td><td>传神、格物、游居天地</td><td>人文觉醒、戏剧光影</td><td>从平面到透视与明暗</td></tr><tr><td>17—19 世纪</td><td>写心、隐逸、孤愤</td><td>市民、瞬间光色、内心</td><td>从记录到感受</td></tr><tr><td>近现代</td><td>中西融合、回应时代</td><td>主观形式、表现自我</td><td>从再现到表现</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>中国：作品用来安顿什么</th><th>西方：作品用来呈现什么</th><th>风格转向</th></tr></thead><tbody><tr><td>早期</td><td>教化与人伦秩序、佛经故事入壁</td><td>神性与理想秩序、人的体魄</td><td>从符号到人的形象</td></tr><tr><td>中古至近世</td><td>传神、格物、游居天地、以书抒怀</td><td>人文觉醒、戏剧光影</td><td>从平面到透视与明暗</td></tr><tr><td>17—19 世纪</td><td>写心、隐逸、孤愤、器物上的故事</td><td>市民、瞬间光色、内心</td><td>从记录到感受</td></tr><tr><td>近现代至当代</td><td>中西融合、语言与观念的自觉</td><td>抽象形式、表现自我、镜头证词</td><td>从再现到表现，再到提问</td></tr></tbody></table></div>
+<p>把类型铺开看，规律更清楚：壁画服务信仰与公共教化，书法把心跳写进线条，瓷器把故事烧进日常器物，雕塑用体积争得人的尊严，摄影替看不见的人留下证词，装置与抽象则把「作品是什么」本身变成了问题。媒介换了，问题仍是那个问题。</p>
+<div class="reveal block-card volume-head" data-civ="cn" data-role="volume"><h1>中国卷</h1></div>
 </section>
-<section class="reveal block-card volume-head" data-civ="cn" data-role="volume">
-<h1></h1>
-</section>
-<section class="reveal block-card art-card" data-civ="cn" data-era-label="东晋 · 人物画" data-work="传神的起点" id="cn-1">
-<h2 data-era-label="东晋 · 人物画">一 · 传神的起点</h2>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-1" data-era-label="东晋 · 人物画" data-work="一 · 传神的起点">
+<h2>一 · 传神的起点</h2>
 <h3>《洛神赋图》｜顾恺之（东晋，现存多为宋摹本）</h3>
 <p><em>人物画 · 高古游丝描 · 长卷叙事</em></p>
-<figure><img alt="顾恺之《洛神赋图》宋摹本局部" loading="lazy" src="album-assets/01-luoshen.jpg"><figcaption>顾恺之《洛神赋图》宋摹本局部</figcaption></figure>
+<figure><img src="album-assets/01-luoshen.jpg" alt="顾恺之《洛神赋图》宋摹本局部" width="854" height="1024" loading="lazy"><figcaption>顾恺之《洛神赋图》宋摹本局部</figcaption></figure>
 <p><strong>时代背景</strong>：魏晋玄学兴起，士人从经学中松绑，开始品评人的风采与性情，「传神」取代单纯的教化成为画的最高标准。<strong>故事背景</strong>：画作据曹植《洛神赋》而来，写人神于洛水之滨相遇、相慕而终不可得，一般读作对美好事物转瞬即逝的怅惘。</p>
 <p><strong>风格与手法</strong>：线条细匀绵长，如「春蚕吐丝」，衣带随水风飘举；人物在长卷中随情节反复出现，像一卷缓缓展开的连环画。顾恺之提出「以形写神」「传神写照，正在阿堵中」，把眼睛与眼神看作灵魂的落点。<strong>内涵与位置</strong>：它画的不是一段情节，而是魏晋人对美、生命与不可得之物的凝视——中国人物画由此从教化图像走向审美自觉。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="cn" data-era-label="北宋 · 全景山水" data-work="天地的分量" id="cn-2">
-<h2 data-era-label="北宋 · 全景山水">二 · 天地的分量</h2>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-2" data-era-label="北魏 · 壁画" data-work="二 · 墙面上的连环画">
+<h2>二 · 墙面上的连环画</h2>
+<h3>《鹿王本生图》｜敦煌莫高窟第 257 窟（北魏，约 5 世纪）</h3>
+<p><em>壁画 · 横卷式连环画 · 矿物色平涂</em></p>
+<figure><img src="album-assets/02-lujia.jpg" alt="敦煌莫高窟第257窟《鹿王本生图》" width="827" height="540" loading="lazy"><figcaption>敦煌莫高窟第257窟《鹿王本生图》</figcaption></figure>
+<p><strong>时代背景</strong>：北魏统一河西之后，佛教沿丝绸之路东传，石窟开凿兴盛；敦煌正处在汉晋画传统与西域、印度造像的交汇处，壁画承担的是礼佛与教化，而非案头赏玩。<strong>故事背景</strong>：据《佛说九色鹿经》绘制于西壁中层（约纵 96 厘米、横 385 厘米）：九色鹿救起溺水人调达，调达却为王后悬赏告密；鹿王面见国王陈情，国王感其义而放鹿并下令保护，背信者身生恶疮而亡。</p>
+<p><strong>风格与手法</strong>：赭红底壁上以土红、石青、石绿、白等矿物色平涂，人物与鹿用线勾出神态，山峦、房宇、车马只作装饰性衬景；构图采用罕见的「两端起、中间合」横卷连环画，把鹿王与国王对峙的高潮放在正中，方便礼佛者绕窟边走边看。<strong>内涵与位置</strong>：外来的佛教本生故事，被汉晋长卷叙事改写成中国人看得懂的连环画，讲因果，也讲信义。它补上了中国画在卷轴之外的「墙面传统」：画给众人看，和画给自己看，是两种截然不同的命题意图。</p>
+</section>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-3" data-era-label="唐 · 书法" data-work="三 · 字写成血泪">
+<h2>三 · 字写成血泪</h2>
+<h3>《祭侄文稿》｜颜真卿（唐，乾元元年，758）</h3>
+<p><em>书法 · 行书草稿 · 麻纸本</em></p>
+<figure><img src="album-assets/03-jizhi.jpg" alt="颜真卿《祭侄文稿》" width="730" height="452" loading="lazy"><figcaption>颜真卿《祭侄文稿》</figcaption></figure>
+<p><strong>时代背景</strong>：安史之乱刚平，盛唐骤然跌入动荡；颜真卿时任蒲州刺史，家族在战乱中付出惨重代价。<strong>故事背景</strong>：堂兄颜杲卿任常山太守，起兵抗叛，城破被俘后慷慨就义，侄子颜季明同时遇害；两年后颜真卿寻得季明头颅，悲愤难抑，挥笔写下这篇祭文草稿。元代鲜于枢题跋称其为「天下行书第二」。</p>
+<p><strong>风格与手法</strong>：二十三行、二百三十四字，涂改、枯笔、涨墨全都留在纸上；起笔尚沉涩，写到「父擒陷子死，巢倾卵覆」时行笔骤疾，墨色由润转燥，字距随情绪忽紧忽放。他并非在「创作书法」，而是让情绪直接改变笔速与墨量。<strong>内涵与位置</strong>：它不是「写得好」的范本，而是「写时人在何处」的证词。中国艺术里最要紧的从来不是工稳，而是笔墨后面站着一个活人——这条线，一路通到后来的八大山人与徐冰。</p>
+</section>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-4" data-era-label="北宋 · 全景山水" data-work="四 · 天地的分量">
+<h2>四 · 天地的分量</h2>
 <h3>《溪山行旅图》｜范宽（北宋）</h3>
 <p><em>全景山水 · 雨点皴 · 巨碑式构图</em></p>
-<figure><img alt="范宽《溪山行旅图》" loading="lazy" src="album-assets/02-xishan.jpg"><figcaption>范宽《溪山行旅图》</figcaption></figure>
+<figure><img src="album-assets/04-xishan.jpg" alt="范宽《溪山行旅图》" width="552" height="1100" loading="lazy"><figcaption>范宽《溪山行旅图》</figcaption></figure>
 <p><strong>时代背景</strong>：北宋重文，理学讲「格物致知」，士人把山水当作静观天地、安顿身心的对象，全景式巨幅山水在这一时期成熟。<strong>故事背景</strong>：画中并无特定故事，山脚一队小小的骡马行旅正从巨峰下经过，是画家给「人」留下的位置。</p>
 <p><strong>风格与手法</strong>：主峰占据大半画幅，密密的雨点皴（豆瓣皴）层层积出岩体的粗砺与厚度；一条飞瀑垂落，云雾在山腰截断视线，让巨峰更高。人与牲畜小到几乎要找，衬得山体愈发沉厚。<strong>内涵与位置</strong>：不是征服自然，而是敬畏与安顿——人在天地间极小，却仍从容前行。这正是宋人「可游可居」的山水理想，也是全景山水的高峰。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="cn" data-era-label="元 · 文人山水" data-work="平淡与时间是主角" id="cn-3">
-<h2 data-era-label="元 · 文人山水">三 · 平淡与时间是主角</h2>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-5" data-era-label="元 · 文人山水" data-work="五 · 平淡与时间是主角">
+<h2>五 · 平淡与时间是主角</h2>
 <h3>《富春山居图》｜黄公望（元，1347—1350）</h3>
 <p><em>文人山水 · 披麻皴 · 干笔长卷</em></p>
-<figure><img alt="黄公望《富春山居图》局部" loading="lazy" src="album-assets/03-fuchun.jpg"><figcaption>黄公望《富春山居图》局部</figcaption></figure>
+<figure><img src="album-assets/05-fuchun.jpg" alt="黄公望《富春山居图》局部" width="1080" height="578" loading="lazy"><figcaption>黄公望《富春山居图》局部</figcaption></figure>
 <p><strong>时代背景</strong>：元代士人仕途受抑，隐逸成风，「书画同源」被反复强调，绘画由状物转向写心。<strong>故事背景</strong>：黄公望晚年隐居富春江畔，为师弟「无用师」画此长卷；明末遭火灼断为两段，前半称《剩山图》、后半称《无用师卷》，分隔数百年后才得以合观——这幅画的时间，不止在画里。</p>
 <p><strong>风格与手法</strong>：长卷平远铺展，披麻皴松秀柔和，干笔皴擦与淡墨晕染交替，几乎不施浓色；山石不靠奇险取胜，全凭笔意自然生发。<strong>内涵与位置</strong>：不追求震撼，而在平淡天真里安放一生；看它要慢，像沿江走一趟。文人山水至此成熟，直接开了明清写意的路。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="cn" data-era-label="清初 · 水墨写意" data-work="墨少泪多" id="cn-4">
-<h2 data-era-label="清初 · 水墨写意">四 · 墨少泪多</h2>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-6" data-era-label="元 · 瓷器" data-work="六 · 把故事烧在瓶上">
+<h2>六 · 把故事烧在瓶上</h2>
+<h3>元青花「萧何月下追韩信」图梅瓶｜景德镇窑（元末，出土于南京明初沐英墓）</h3>
+<p><em>瓷器 · 釉下青花 · 人物故事纹</em></p>
+<figure><img src="album-assets/06-meiping.jpg" alt="元青花萧何月下追韩信图梅瓶" width="660" height="446" loading="lazy"><figcaption>元青花萧何月下追韩信图梅瓶</figcaption></figure>
+<p><strong>时代背景</strong>：元代景德镇青花瓷走向成熟，进口钴料发色苍翠浓艳；蓝白相配既呼应中亚、西亚尚白尚蓝的趣味，也契合元人「国俗尚白」，多用于外销与贵族赏赐，绘人物故事者尤为稀少。<strong>故事背景</strong>：腹部主纹取自《史记·淮阴侯列传》及元曲戏曲——萧何月下策马追韩信，旁衬松、竹、梅「岁寒三友」；此瓶高 44.1 厘米，20 世纪 50 年代出土于南京江宁明初黔宁王沐英墓，现藏南京市博物馆。</p>
+<p><strong>风格与手法</strong>：小口、丰肩、瘦胫的梅瓶造型挺拔端庄；器身六层纹样主次分明，人物比例、衣纹与神情全靠釉下青花线条和浓淡点染，萧何的焦急、韩信的踌躇、老艄公的等候都读得出来。高温一次烧成，钴料的微晕与结晶斑反而成了时代指纹。<strong>内涵与位置</strong>：这是「器物上的画」——绘画不再只挂在墙上、卷在案头，而随一只瓶进入贸易、礼仪与墓葬。波斯来的蓝、中国的白、戏曲里的忠义故事烧在一起，它本身就是一段中西交流史。</p>
+</section>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-7" data-era-label="清初 · 水墨写意" data-work="七 · 墨少泪多">
+<h2>七 · 墨少泪多</h2>
 <h3>《荷花水禽图》｜八大山人（清初）</h3>
 <p><em>水墨写意 · 减笔 · 大留白</em></p>
-<figure><img alt="八大山人《荷花水禽图》" loading="lazy" src="album-assets/04-bada.jpg"><figcaption>八大山人《荷花水禽图》</figcaption></figure>
+<figure><img src="album-assets/07-bada.jpg" alt="八大山人《荷花水禽图》" width="640" height="560" loading="lazy"><figcaption>八大山人《荷花水禽图》</figcaption></figure>
 <p><strong>时代背景</strong>：清初遗民处境艰难，明宗室后裔朱耷出家为僧，号「八大山人」，落款连写常似「哭之」「笑之」。<strong>故事背景</strong>：他笔下的鱼鸟常白眼向天、缩颈独立，把身世之痛藏进看似荒寒的闲笔里。</p>
 <p><strong>风格与手法</strong>：寥寥数笔写出荷叶的浓淡与茎的韧劲，大片空白不作交代；鸟兽造型刻意夸张，白眼上翻，构图险而简。<strong>内涵与位置</strong>：这不是写生，是「墨点无多泪点多」的孤愤与冷逸——以最少的墨守住精神的尊严。文人画的「写心」被推到极致，下启近现代大写意。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="cn" data-era-label="近现代 · 中西融合" data-work="用笔墨接住时代" id="cn-5">
-<h2 data-era-label="近现代 · 中西融合">五 · 用笔墨接住时代</h2>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-8" data-era-label="近现代 · 中西融合" data-work="八 · 用笔墨接住时代">
+<h2>八 · 用笔墨接住时代</h2>
 <h3>《奔马图》｜徐悲鸿（近现代，抗战时期多次创作此题材）</h3>
 <p><em>中西融合 · 写实造型 · 水墨设色</em></p>
-<figure><img alt="徐悲鸿《奔马图》" loading="lazy" src="album-assets/05-benma.jpg"><figcaption>徐悲鸿《奔马图》</figcaption></figure>
+<figure><img src="album-assets/08-benma.jpg" alt="徐悲鸿《奔马图》" width="928" height="716" loading="lazy"><figcaption>徐悲鸿《奔马图》</figcaption></figure>
 <p><strong>时代背景</strong>：民族危亡之际，艺术被寄予振奋人心的期待。徐悲鸿留欧归来，主张「古法之佳者守之……西方画之可采入者融之」，用写实造型改造中国画。<strong>故事背景</strong>：抗战期间他多次以奔马为题，并赴南洋办展义卖支援抗战，奔马逐渐成了时代精神的化身。</p>
 <p><strong>风格与手法</strong>：大笔泼墨扫出鬃尾，骨架与解剖却严丝合缝；四蹄腾跃的动势准确有力，墨色浓淡兼作明暗体积，而不是传统鞍马的装饰线描。<strong>内涵与位置</strong>：马不是坐骑，是「山河破碎仍向前」的意志；中西融合不是拼接，而是借写实给传统笔墨补上力量。这是 20 世纪中国画现代转型的一条主路。</p>
 </section>
-<section class="reveal block-card volume-head" data-civ="west" data-role="volume">
-<h1></h1>
+<section class="reveal block-card art-card" data-civ="cn" id="cn-9" data-era-label="当代 · 装置艺术" data-work="九 · 读不懂的经典">
+<h2>九 · 读不懂的经典</h2>
+<h3>《天书》（全称《析世鉴——天书》）｜徐冰（1987—1991）</h3>
+<p><em>当代艺术 · 综合媒材装置 · 手工活字与线装书</em></p>
+<figure><img src="album-assets/09-tianshu.jpg" alt="徐冰《天书》装置现场" width="1024" height="683" loading="lazy"><figcaption>徐冰《天书》装置现场</figcaption></figure>
+<p><strong>时代背景</strong>：20 世纪 80 年代末，中国当代艺术从形式革新转向观念与语言反思，艺术家开始借用传统媒介本身发问。<strong>故事背景</strong>：徐冰历时四年多，拆拼汉字部件造出四千多个「伪汉字」，按明代宋体手工刻成活字版，印成四册线装大书与经卷式长卷，再以几百册书与放大的书页铺满展厅。</p>
+<p><strong>风格与手法</strong>：纸张、装帧、刻版、印刷无一不考究，远看是端庄典雅的古代典籍，近看却一个字也读不通。越庄重精致，「阅读」落空得越彻底；许多观众会下意识逐字寻找，想找出哪怕一个真字。<strong>内涵与位置</strong>：它把汉字与典籍的权威做成一道温柔的悖论，追问知识、文字与信任如何成立。中国卷走到这里，笔墨不再只用来抒情，也能成为观念本身——从「怎么写」走到「写是什么」。</p>
+<div class="reveal block-card volume-head" data-civ="west" data-role="volume"><h1>西方卷</h1></div>
 </section>
-<section class="reveal block-card art-card" data-civ="west" data-era-label="文艺复兴 · 1503" data-work="人的发现" id="west-1">
-<h2 data-era-label="文艺复兴 · 1503">六 · 人的发现</h2>
+<section class="reveal block-card art-card" data-civ="west" id="west-1" data-era-label="文艺复兴 · 雕塑" data-work="一 · 石头的张力">
+<h2>一 · 石头的张力</h2>
+<h3>《大卫》｜米开朗基罗（文艺复兴盛期，1501—1504）</h3>
+<p><em>雕塑 · 整块大理石圆雕 · 古典人体</em></p>
+<figure><img src="album-assets/10-david.jpg" alt="米开朗基罗《大卫》" width="716" height="1100" loading="lazy"><figcaption>米开朗基罗《大卫》</figcaption></figure>
+<p><strong>时代背景</strong>：文艺复兴盛期的佛罗伦萨共和国，借古典英雄形象寄托市民自治与自由意志；人体解剖与古典雕塑研究同步达到高峰。<strong>故事背景</strong>：取材《圣经·撒母耳记》中少年大卫迎战巨人歌利亚的故事，原为佛罗伦萨市政厅前的订件，现藏佛罗伦萨学院美术馆。</p>
+<p><strong>风格与手法</strong>：不同于常见的「已战胜、脚踏敌首」，米开朗基罗选的是出战前凝神一刻：眉头紧锁、颈筋绷起，右手握着投石索，左手搭向肩头；头部与双手略作夸张，把视觉重心压在警觉与决断上。整块大理石被处理得仿佛有脉搏与体温。<strong>内涵与位置</strong>：大卫不是神迹的展览，而是「人决定挺身而出」的一瞬。与《蒙娜丽莎》并读，正好看见文艺复兴的两条主线：一个把人看成有内心的个体，一个把人看成有行动意志的个体；也把「体积与空间」这一雕塑语言补进了本册。</p>
+</section>
+<section class="reveal block-card art-card" data-civ="west" id="west-2" data-era-label="文艺复兴 · 油画" data-work="二 · 人的发现">
+<h2>二 · 人的发现</h2>
 <h3>《蒙娜丽莎》｜达·芬奇（文艺复兴盛期，约 1503—1519）</h3>
 <p><em>古典构图 · 渐隐法 · 空气透视</em></p>
-<figure><img alt="达·芬奇《蒙娜丽莎》" loading="lazy" src="album-assets/06-monalisa.jpg"><figcaption>达·芬奇《蒙娜丽莎》</figcaption></figure>
+<figure><img src="album-assets/11-monalisa.jpg" alt="达·芬奇《蒙娜丽莎》" width="403" height="600" loading="lazy"><figcaption>达·芬奇《蒙娜丽莎》</figcaption></figure>
 <p><strong>时代背景</strong>：意大利文艺复兴盛期，人文主义抬头，委托从教会扩展到市民与贵族，一个普通世俗之人第一次值得被如此郑重地描绘。<strong>故事背景</strong>：普遍认为画中是佛罗伦萨商人焦孔多之妻丽莎（「La Gioconda」由此得名），具体身份仍有讨论。</p>
 <p><strong>风格与手法</strong>：金字塔式构图稳如磐石，眼角与唇边不画硬轮廓，而以「渐隐法」让明暗在柔光里悄然过渡；远景用空气透视层层推远。<strong>内涵与位置</strong>：那抹微笑之所以迷人，是因为她既不像圣像也不像范本，而像一个有内心、会呼吸的人——从「神像」到「人像」，古典范式由此确立。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="west" data-era-label="巴洛克 · 1642" data-work="光就是叙事" id="west-2">
-<h2 data-era-label="巴洛克 · 1642">七 · 光就是叙事</h2>
+<section class="reveal block-card art-card" data-civ="west" id="west-3" data-era-label="巴洛克 · 油画" data-work="三 · 光就是叙事">
+<h2>三 · 光就是叙事</h2>
 <h3>《夜巡》｜伦勃朗（巴洛克，1642）</h3>
 <p><em>明暗对照 · 戏剧性群像 · 动态瞬间</em></p>
-<figure><img alt="伦勃朗《夜巡》" loading="lazy" src="album-assets/07-nightwatch.jpg"><figcaption>伦勃朗《夜巡》</figcaption></figure>
+<figure><img src="album-assets/12-nightwatch.jpg" alt="伦勃朗《夜巡》" width="600" height="472" loading="lazy"><figcaption>伦勃朗《夜巡》</figcaption></figure>
 <p><strong>时代背景</strong>：荷兰黄金时代，市民阶层与射击民兵连盛行订制集体肖像；巴洛克艺术偏爱强光、动势与戏剧冲突。<strong>故事背景</strong>：这是阿姆斯特丹民兵连的订件，画中人物各出费用，据说因明暗主次悬殊引发过争执（细节存争议）；它原非夜景，因后世清漆发暗才被误称《夜巡》。</p>
 <p><strong>风格与手法</strong>：打破「排排站」的群像惯例，一束斜光把队长与副官从深暗里托出，其余人物错落走在整装出发的瞬间；明暗对照不只是技术，更是组织视线的叙事工具。<strong>内涵与位置</strong>：光分配了谁被看见，也分配了荣誉与秩序——群像从此变成「正在发生的事件」，预告了后来对瞬间场面的迷恋。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="west" data-era-label="印象派 · 1872" data-work="瞬间光色" id="west-3">
-<h2 data-era-label="印象派 · 1872">八 · 一代人名字的由来</h2>
+<section class="reveal block-card art-card" data-civ="west" id="west-4" data-era-label="印象派 · 油画" data-work="四 · 一代人名字的由来">
+<h2>四 · 一代人名字的由来</h2>
 <h3>《日出·印象》｜莫奈（印象派，1872）</h3>
 <p><em>户外写生 · 碎笔触 · 瞬间光色</em></p>
-<figure><img alt="莫奈《日出·印象》" loading="lazy" src="album-assets/08-sunrise.jpg"><figcaption>莫奈《日出·印象》</figcaption></figure>
+<figure><img src="album-assets/13-sunrise.jpg" alt="莫奈《日出·印象》" width="1100" height="856" loading="lazy"><figcaption>莫奈《日出·印象》</figcaption></figure>
 <p><strong>时代背景</strong>：19 世纪后期巴黎，相机接走了「记录」的任务，色彩科学与光学研究兴起；官方沙龙却排斥这种草率的画法。<strong>故事背景</strong>：1874 年这群画家自办展览，评论家借这幅画戏称他们「印象派」，他们索性把这个名字留了下来。</p>
 <p><strong>风格与手法</strong>：在勒阿弗尔港口当场对景落笔，橙红的太阳与灰蓝的晨雾并置，水面反光由短促松散的色块叠出，几乎不勾轮廓，保留「未完成」的鲜活。<strong>内涵与位置</strong>：画里的主角不是港口，而是「某一刻的光与空气」——所见比所知重要。西方绘画从「画什么」转向「怎么看」，现代主义由此开门。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="west" data-era-label="后印象派 · 1889" data-work="笔触成为情绪" id="west-4">
-<h2 data-era-label="后印象派 · 1889">九 · 笔触成为情绪</h2>
+<section class="reveal block-card art-card" data-civ="west" id="west-5" data-era-label="后印象派 · 油画" data-work="五 · 笔触成为情绪">
+<h2>五 · 笔触成为情绪</h2>
 <h3>《星月夜》｜梵高（后印象派，1889）</h3>
 <p><em>漩涡笔触 · 补色冲撞 · 主观表达</em></p>
-<figure><img alt="梵高《星月夜》" loading="lazy" src="album-assets/09-starrynight.jpg"><figcaption>梵高《星月夜》</figcaption></figure>
+<figure><img src="album-assets/14-starrynight.jpg" alt="梵高《星月夜》" width="840" height="671" loading="lazy"><figcaption>梵高《星月夜》</figcaption></figure>
 <p><strong>时代背景</strong>：印象派之后，画家不再满足于记录视网膜的光，开始用形式与色彩直接表达内心；工业时代的紧张感也在艺术里回响。<strong>故事背景</strong>：画于法国圣雷米疗养院期间，窗外夜空、记忆中的村庄与象征生命力的柏树被重新组合，并非单纯的实景写生，生前未能售出。</p>
 <p><strong>风格与手法</strong>：天空被粗厚短促的笔触卷成巨大的漩涡，蓝与黄的补色猛烈相撞，星月晕出一圈圈光环；黑色柏树如火焰向上窜起，把大地与天空拧成一股动势。<strong>内涵与位置</strong>：夜空不是风景，是内心激荡的投影——笔触本身就是情绪的痕迹。从「客观光色」走向「主观形式」，直接催生了表现主义。</p>
 </section>
-<section class="reveal block-card art-card" data-civ="west" data-era-label="表现主义 · 1893" data-work="现代人的惊惧" id="west-5">
-<h2 data-era-label="表现主义 · 1893">十 · 现代人的惊惧</h2>
+<section class="reveal block-card art-card" data-civ="west" id="west-6" data-era-label="表现主义 · 油画" data-work="六 · 现代人的惊惧">
+<h2>六 · 现代人的惊惧</h2>
 <h3>《呐喊》｜蒙克（表现主义，1893）</h3>
 <p><em>变形透视 · 波浪线条 · 心理图像</em></p>
-<figure><img alt="蒙克《呐喊》" loading="lazy" src="album-assets/10-scream.jpg"><figcaption>蒙克《呐喊》</figcaption></figure>
+<figure><img src="album-assets/15-scream.jpg" alt="蒙克《呐喊》" width="640" height="820" loading="lazy"><figcaption>蒙克《呐喊》</figcaption></figure>
 <p><strong>时代背景</strong>：19 世纪末欧洲弥漫着世纪末的不安，工业化与都市生活带来疏离感；表现主义主张不复制外表，直接呈现内在经验。<strong>故事背景</strong>：蒙克在日记里记下傍晚散步时忽然感到「一声穿过自然的、无尽而强烈的呐喊」，天空转为血红，画面由此变形而来（通行说法）。</p>
 <p><strong>风格与手法</strong>：桥面、栏杆与天际线被波浪般的线条一同卷向那个捂耳张口的头部，透视陡然扭曲；红橙与深蓝冲撞，人物削去具体身份，只剩纯粹的恐惧。<strong>内涵与位置</strong>：呐喊不是某个人在叫，而是现代人面对世界时的内在惊惧。绘画从「描绘世界」彻底转为「表达自我」，成为 20 世纪心理叙事的源头图像。</p>
 </section>
-<section class="reveal block-card">
-<h1>两条线，最后在何处相遇</h1>
-<p>中国这条线，从教化、传神、格物山水走到文人写心，再到中西融合，核心是「笔墨与心性」——每一次变化，都在回答「画用来安顿什么」。西方这条线，从神性、人的发现、戏剧光影走到瞬间光色与主观形式，核心是「观察方式与媒介自觉」——相机接走记录之后，绘画便一路向内走。</p>
-<p>结果很有意思：中国画越走越简，西方画越走越自由，两条路最后在「画当事人的感受」上相遇。这也是看今天任何一幅作品时，最值得带在身上的一句话。</p>
+<section class="reveal block-card art-card" data-civ="west" id="west-7" data-era-label="抽象艺术 · 油画" data-work="七 · 只剩线与色">
+<h2>七 · 只剩线与色</h2>
+<h3>《红、蓝、黄的构成 II》｜蒙德里安（风格派／新造型主义，1930）</h3>
+<p><em>几何抽象 · 水平垂直网格 · 三原色</em></p>
+<figure><img src="album-assets/16-mondrian.jpg" alt="蒙德里安《红、蓝、黄的构成 II》" width="830" height="842" loading="lazy"><figcaption>蒙德里安《红、蓝、黄的构成 II》</figcaption></figure>
+<p><strong>时代背景</strong>：一战后欧洲渴望重建秩序，荷兰「风格派」（De Stijl）试图用普遍的几何语言超越个人情绪，并把这套秩序带进建筑与家具设计。<strong>故事背景</strong>：蒙德里安受通神论者苏恩梅克尔「实证神秘主义」影响，相信可见世界背后存在恒定的「纯粹实在」；此作 1930 年完成，45 厘米见方，现藏苏黎世美术馆。</p>
+<p><strong>风格与手法</strong>：只留水平与垂直的粗黑线，只用红、黄、蓝三原色与黑、白、灰；右上角一大块饱和的红，被左下角一小块蓝与右下角一点黄牢牢压住，靠面积与位置而非对称取得平衡，画面因而稳而不死。<strong>内涵与位置</strong>：彻底不画具体物象，却不是「什么都没有」——它追求的是关系本身的和谐。西方绘画从「画看到的」走到「画看不见的秩序」，抽象由此成为现代艺术的核心语言，也悄悄塑造了今天的建筑与平面设计。</p>
+</section>
+<section class="reveal block-card art-card" data-civ="west" id="west-8" data-era-label="纪实摄影 · 摄影" data-work="八 · 镜头作为证词">
+<h2>八 · 镜头作为证词</h2>
+<h3>《移民母亲》｜多罗西亚·兰格（纪实摄影，1936）</h3>
+<p><em>黑白银盐摄影 · 竖幅近景 · 农场安全管理局摄影计划</em></p>
+<figure><img src="album-assets/17-yiminmuqin.jpg" alt="多罗西亚·兰格《移民母亲》" width="458" height="600" loading="lazy"><figcaption>多罗西亚·兰格《移民母亲》</figcaption></figure>
+<p><strong>时代背景</strong>：1930 年代美国大萧条，尘暴与农业危机迫使大量家庭西迁；联邦安置局及后来的农场安全管理局（FSA）雇摄影师记录农村贫困，为政策与公众提供图像证据。<strong>故事背景</strong>：1936 年 3 月，兰格在加州尼波莫的采豆营地遇见佛罗伦萨·欧文斯·汤普森，在约十分钟内连拍数张，最终选定母亲与三个孩子依偎的一张；主人公身份直到 1978 年才为公众所知。</p>
+<p><strong>风格与手法</strong>：竖幅、贴近、几乎删去背景；母亲眉头紧锁、目光望向画外，两个孩子背对镜头把脸埋进肩头，婴儿横在膝上。粗糙的手与衣褶把「疲惫」落到具体身体上；兰格还在底片上修掉了画面右下角那根撑着帐篷的拇指。<strong>内涵与位置</strong>：一张脸成了整个大萧条的表情，也带出纪实摄影绕不开的伦理追问：谁被代表、谁被观看、被摄者是否知情。相机接走「记录」的任务之后，艺术与证据的边界被重新划定。</p>
+<div class="reveal block-card volume-head" data-role="bridge-head"><h1>跨卷一瞥 · 版画如何连接东西</h1></div>
+</section>
+<section class="reveal block-card art-card bridge-card" data-civ="both" id="bridge-1" data-work="《神奈川冲浪里》｜葛饰北斋（江户时代，约 1831）">
+<h2>《神奈川冲浪里》｜葛饰北斋（江户时代，约 1831）</h2>
+<p><em>浮世绘 · 木版套色 · 《富岳三十六景》</em></p>
+<figure><img src="album-assets/18-shennaichuan.jpg" alt="葛饰北斋《神奈川冲浪里》" width="660" height="457" loading="lazy"><figcaption>葛饰北斋《神奈川冲浪里》</figcaption></figure>
+<p><strong>时代背景</strong>：江户时代町人文化兴盛，国内旅行热与出版业催生便宜而精美的浮世绘版画；北斋把此前多画美人、演员的浮世绘拓展成风景题材，并在套色中使用新传入的「普鲁士蓝」。<strong>故事背景</strong>：出自《富岳三十六景》系列，画相模湾神奈川外海，三艘运鲜鱼的快船穿行巨浪之间，远处富士山静立不动，约 1831 年刊行。</p>
+<p><strong>风格与手法</strong>：巨浪的爪状浪花卷成螺旋，把三只小船与远处的富士山框进同一道弧线；平涂色块、强轮廓与刻意压缩的远近关系，加上木版套色的渐变，既有装饰的明快，又有扑面的压迫感。<strong>内涵与位置</strong>：它不属于中国卷，也不属于西方卷，而是两条线交汇的证人：19 世纪中后期浮世绘传入欧洲，马奈、莫奈、德加、梵高都从中借走平面色块与非常规构图，间接推动了印象派与后印象派。把这张版画放在两卷最后，正好接住结尾那句「两条线，最后在何处相遇」。</p>
+<div class="reveal block-card volume-head" data-role="closing-head"><h1>两条线，最后在何处相遇</h1></div>
+<p>中国这条线，从教化、传神、格物山水走到文人写心，再到中西融合与观念装置，核心是「笔墨与心性」——每一次变化，都在回答「作品用来安顿什么」。西方这条线，从神性、人的发现、戏剧光影走到瞬间光色、主观形式与镜头证词，核心是「观察方式与媒介自觉」——相机接走记录之后，艺术便一路向内、向概念走。</p>
+<p>结果很有意思：中国画越走越简，西方画越走越自由，两条路最后在「表达当事人的感受」上相遇。而把版画的环球旅行补进来，还会看到第三件事：媒介本身也会跨海旅行，一次跨海借镜，就能悄悄改变另一端的画法。这也是看今天任何一件作品时，最值得带在身上的一句话。</p>
 </section>
 <section class="reveal block-card">
 <h2>附注</h2>
-<p>本册十幅图均取自公开传播的博物馆与艺术资料图像，作品名称、年代与藏处依据通行美术史说法；涉及摹本、版本与身份考证处已在正文注明存疑，具体以各收藏机构发布为准。</p>
+<p>本册十八幅图均取自公开传播的博物馆与艺术资料图像，作品名称、年代、材质与藏处依据通行美术史说法；涉及摹本、版本、出土信息与身份考证处已在正文注明，具体以各收藏机构发布为准。作品所在地区与机构名称按通行表述书写。</p>
 </section>
-<footer>由 WorkBuddy 资料库生成</footer>
 </main>
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  els.forEach(function (el) { io.observe(el); });
-})();
-</script>
-<script>
-(function () {
-  if (!document.querySelector('.mermaid') || window.__mermaidLoaded) return;
-  window.__mermaidLoaded = true;
-  function fallback() {
-    document.querySelectorAll('.mermaid').forEach(function (el) {
-      if (el.getAttribute('data-mermaid-done')) return;
-      var pre = document.createElement('pre'), code = document.createElement('code');
-      code.textContent = el.getAttribute('data-mermaid-src') || el.textContent;
-      pre.appendChild(code); el.replaceWith(pre);
-    });
-  }
-  window.__mermaidFallback = fallback;
-  var s = document.createElement('script');
-  s.type = 'module';
-  s.textContent =
-    'import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function(mod){'
-    +   'var mermaid = mod.default;'
-    +   'var cs = getComputedStyle(document.documentElement);'
-    +   'function v(n,d){return (cs.getPropertyValue(n).trim()||d);}'
-    +   'mermaid.initialize({startOnLoad:false,theme:"base",themeVariables:{'
-    +     'primaryColor:v("--panel","#1c1c1c"),primaryBorderColor:v("--accent","#8f8f8f"),'
-    +     'primaryTextColor:v("--text","#e9e9e9"),secondaryColor:v("--accent2","#8f8f8f"),'
-    +     'tertiaryColor:v("--bg","#121212"),lineColor:v("--accent2","#8f8f8f"),'
-    +     'textColor:v("--text","#e9e9e9"),mainBkg:v("--panel","#1c1c1c"),'
-    +     'nodeBorder:v("--accent","#8f8f8f"),clusterBkg:v("--bg","#121212"),'
-    +     'clusterBorder:v("--accent","#8f8f8f"),edgeLabelBackground:v("--panel","#1c1c1c"),'
-    +     'fontFamily:"-apple-system, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif"}});'
-    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.textContent=el.getAttribute("data-mermaid-src")||el.textContent;});'
-    +   'return mermaid.run({querySelector:".mermaid"});'
-    + '}).then(function(){'
-    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.setAttribute("data-mermaid-done","1");});'
-    + '}).catch(function(){window.__mermaidFallback&&window.__mermaidFallback();});';
-  document.body.appendChild(s);
-  setTimeout(fallback, 8000);  // CDN 长时间无响应也退回代码块
-})();
-</script>
-<script>document.querySelectorAll('.block-card').forEach(function(s){if(s.querySelector(':scope > h1'))s.classList.add('volume-head');});</script>
 
 <script>
 (function(){
@@ -405,28 +424,34 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 40px
     items.forEach(function(x){x.classList.remove('active');});
     if (b) b.classList.add('active');
   }
+  function makeButton(c, isBridge){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-item' + (isBridge ? ' bridge' : '');
+    b.setAttribute('data-target', c.id);
+    var parts = (c.getAttribute('data-era-label') || '').split('·');
+    var y = document.createElement('span'); y.className = 'tl-year';
+    y.textContent = (parts[0] || '').trim();
+    var n = document.createElement('span'); n.className = 'tl-name';
+    n.textContent = (parts[1] || c.getAttribute('data-work') || '').trim();
+    b.appendChild(y); b.appendChild(n);
+    b.addEventListener('click', function(){
+      setActive(b);
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    return b;
+  }
   function buildTimeline(civ){
     track.innerHTML = '';
     items = [];
     cards.filter(function(c){return c.getAttribute('data-civ') === civ;}).forEach(function(c, i){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tl-item' + (i === 0 ? ' active' : '');
-      b.setAttribute('data-target', c.id);
-      var parts = (c.getAttribute('data-era-label') || '').split('·');
-      var y = document.createElement('span'); y.className = 'tl-year';
-      y.textContent = (parts[0] || '').trim();
-      var n = document.createElement('span'); n.className = 'tl-name';
-      n.textContent = (parts[1] || c.getAttribute('data-work') || '').trim();
-      b.appendChild(y); b.appendChild(n);
-      b.addEventListener('click', function(){
-        setActive(b);
-        var el = document.getElementById(b.getAttribute('data-target'));
-        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-      });
-      track.appendChild(b);
-      items.push(b);
+      var b = makeButton(c, false);
+      if (i === 0) b.classList.add('active');
+      track.appendChild(b); items.push(b);
     });
+    var bridge = cards.filter(function(c){return c.getAttribute('data-civ') === 'both';})[0];
+    if (bridge){ var bb = makeButton(bridge, true); track.appendChild(bb); items.push(bb); }
     updateArrows();
   }
   function applyCiv(civ){
@@ -440,31 +465,40 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 40px
       v.style.display = v.getAttribute('data-civ') === civ ? '' : 'none';
     });
     cards.forEach(function(c){
-      var on = c.getAttribute('data-civ') === civ;
+      var on = c.getAttribute('data-civ') === civ || c.getAttribute('data-civ') === 'both';
       c.style.display = on ? '' : 'none';
       if (on) c.classList.add('in');
     });
     buildTimeline(civ);
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
-  prev.addEventListener('click', function(){track.scrollBy({left:-200, behavior:'smooth'});});
-  next.addEventListener('click', function(){track.scrollBy({left:200, behavior:'smooth'});});
+  prev.addEventListener('click', function(){track.scrollBy({left:-220, behavior:'smooth'});});
+  next.addEventListener('click', function(){track.scrollBy({left:220, behavior:'smooth'});});
   track.addEventListener('scroll', updateArrows, {passive:true});
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){applyCiv(t.getAttribute('data-civ'));});
-  });
+  tabs.forEach(function(t){t.addEventListener('click', function(){applyCiv(t.getAttribute('data-civ'));});});
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if (e.isIntersecting && e.target.getAttribute('data-civ') === current) {
-          var b = items.filter(function(x){return x.getAttribute('data-target') === e.target.id;})[0];
-          if (b) { setActive(b); b.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'}); }
-        }
+        if (!e.isIntersecting) return;
+        var civ = e.target.getAttribute('data-civ');
+        if (civ !== current && civ !== 'both') return;
+        var b = items.filter(function(x){return x.getAttribute('data-target') === e.target.id;})[0];
+        if (b) { setActive(b); b.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'}); }
       });
     }, {rootMargin: '-170px 0px -55% 0px', threshold: 0});
     cards.forEach(function(c){io.observe(c);});
   }
   applyCiv('cn');
+})();
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){el.classList.add('in');}); return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}});
+  }, {threshold: 0.08});
+  els.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>
